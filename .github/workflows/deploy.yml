@@ -28,8 +28,10 @@ jobs:
             curl -fL --retry 2 --connect-timeout 20 --max-time 180 "https://copy.sh/v86/$f" -o "public/$f"
             test -s "public/$f"
           done
+          curl -fL --retry 2 --connect-timeout 20 --max-time 180 https://i.copy.sh/TinyCore-11.0.iso -o public/images/TinyCore-11.0.iso
+          test -s public/images/TinyCore-11.0.iso
           curl -fL https://raw.githubusercontent.com/copy/v86/master/LICENSE -o public/v86-LICENSE.txt
-          echo 'Source code and image build information: https://github.com/copy/v86 https://github.com/copy/images https://github.com/coreboot/seabios https://www.freedos.org/download/' > public/SOURCES.txt
+          echo 'Source code and image build information: https://github.com/copy/v86 https://github.com/copy/images https://github.com/coreboot/seabios https://www.freedos.org/download/ http://tinycorelinux.net/11.x/x86/release/src/' > public/SOURCES.txt
           sed -i "s|base='https://copy.sh/v86/'|base='./'|" public/index.html
       - uses: actions/upload-pages-artifact@v3
         with:
